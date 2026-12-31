@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ludo Online - Apostas em Kwanza</title>
+  <meta name="description" content="Jogue Ludo online com apostas em Kwanza (Kz). Mínimo 50kz, máximo 50000kz." />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Ícone simples (emoji) usado como favicon via CSS -->
+</head>
+<body>
+  <!-- Overlay de carregamento inicial -->
+  <div id="overlay-loading" class="overlay">
+    <div class="loader">
+      <div class="dice-face">🎲</div>
+      <p>Iniciando Ludo Online...</p>
+    </div>
+  </div>
+
+  <!-- ==================== TELA INICIAL ==================== -->
+  <section id="screen-home" class="screen active">
+    <div class="container">
+      <header class="app-header">
+        <div class="logo">🎲 LUDO <span class="logo-sub">ONLINE</span></div>
+        <div class="moeda-badge">Apostas em Kwanza (Kz)</div>
+      </header>
+
+      <main class="home-content">
+        <h1>Bem-vindo ao Ludo Online</h1>
+        <p class="subtitle">
+          Jogue com outros jogadores e aposte em Kwanza.<br />
+          Mínimo <strong>50 Kz</strong> · Máximo <strong>50.000 Kz</strong>
+        </p>
+
+        <form id="form-entrar" class="card form-card">
+          <div class="form-group">
+            <label for="input-nome">Seu nome</label>
+            <input
+              type="text"
+              id="input-nome"
+              placeholder="Ex: João"
+              maxlength="15"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Escolha sua cor</label>
+            <div class="color-picker" id="picker-cor">
+              <button type="button" class="color-option selected" data-cor="#e74c3c" title="Vermelho">🔴</button>
+              <button type="button" class="color-option" data-cor="#3498db" title="Azul">🔵</button>
+              <button type="button" class="color-option" data-cor="#2ecc71" title="Verde">🟢</button>
+              <button type="button" class="color-option" data-cor="#f1c40f" title="Amarelo">🟡</button>
+              <input type="hidden" id="input-cor" value="#e74c3c" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-entrar">Entrar no Jogo</button>
+          </div>
+        </form>
+
+        <div class="home-info">
+          <p><strong>Regras rápidas:</strong> tire 6 para sair da base, capture peças adversárias e leve todas as suas peças ao centro para vencer.</p>
+          <p><strong>Modo atual:</strong> Local (vários jogadores no mesmo aparelho). Multiplayer online chega em breve (instalar `ws` depois).</p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==================== TELA LOBBY ==================== -->
+  <section id="screen-lobby" class="screen">
+    <div class="container">
+      <header class="app-header">
+        <button id="btn-voltar-home" class="btn btn-ghost">← Voltar</button>
+        <div class="logo">🎲 LUDO <span class="logo-sub">LOBBY</span></div>
+        <div id="lbl-sala" class="moeda-badge">Sala: <span id="valor-sala">--</span></div>
+      </header>
+
+      <main class="lobby-content">
+        <div class="lobby-col">
+          <div class="card">
+            <h3>Criar Sala</h3>
+            <p>Gere um código e espere os amigos entrarem.</p>
+            <button id="btn-criar-sala" class="btn btn-primary btn-criar">Criar Sala Nova</button>
+          </div>
+        </div>
+
+        <div class="lobby-col">
+          <div class="card">
+            <h3>Entrar na Sala</h3>
+            <p>Digite o código da sala para participar.</p>
+            <form id="form-entrar-sala" class="form-inline">
+              <input
+                type="text"
+                id="input-codigo-sala"
+                placeholder="Código da sala"
+                maxlength="6"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      <div class="lobby-footer">
+        <p id="msg-lobby" class="msg">Aguardando jogadores...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA DE APOSTAS ==================== -->
+  <section id="screen-aposta" class="screen">
+    <div class="container">
+      <header class="app-header">
+        <button id="btn-voltar-lobby-aposta" class="btn btn-ghost">← Voltar</button>
+        <div class="logo">💰 APOSTA</div>
+        <div id="lbl-limite" class="moeda-badge">50 Kz - 50.000 Kz</div>
+      </header>
+
+      <main class="aposta-content">
+        <div class="card aposta-card">
+          <h2>Defina sua aposta</h2>
+          <p>Quanto você quer apostar nesta partida?</p>
+
+          <div class="aposta-rapida">
+            <button type="button" class="chip aposta-chip" data-valor="50">50 Kz</button>
+            <button type="button" class="chip aposta-chip" data-valor="100">100 Kz</button>
+            <button type="button" class="chip aposta-chip" data-valor="500">500 Kz</button>
+            <button type="button" class="chip aposta-chip" data-valor="1000">1.000 Kz</button>
+            <button type="button" class="chip aposta-chip" data-valor="5000">5.000 Kz</button>
+            <button type="button" class="chip aposta-chip" data-valor="10000">10.000 Kz</button>
+          </div>
+
+          <form id="form-aposta" class="form-custom">
+            <div class="form-group">
+              <label for="input-valor-aposta">Valor personalizado (Kz)</label>
+              <input
+                type="number"
+                id="input-valor-aposta"
+                min="50"
+                max="50000"
+                step="10"
+                placeholder="Ex: 2500"
+                required
+              />
+              <small id="dica-aposta" class="form-hint">Min 50 · Max 50.000</small>
+            </div>
+
+            <div id="erro-aposta" class="erro-msg"></div>
+
+            <button type="submit" class="btn btn-success btn-confirmar-aposta" disabled>
+              Confirmar Aposta
+            </button>
+          </form>
+
+          <div id="pote-info" class="pote-info" style="display:none;">
+            <div class="pote-label">Pote atual da sala</div>
+            <div class="pote-valor" id="valor-pote">0 Kz</div>
+          </div>
+        </div>
+
+        <div class="aposta-resumo" id="resumo-aposta" style="display:none;">
+          <h3>Seu resumo</h3>
+          <p>Nome: <span id="resumo-nome">--</span></p>
+          <p>Cor: <span id="resumo-cor">--</span></p>
+          <p>Aposta: <span id="resumo-valor">--</span> Kz</p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==================== TELA DE JOGO ==================== -->
+  <section id="screen-jogo" class="screen">
+    <div class="game-wrapper">
+      <!-- Barra superior com placar e vez -->
+      <header class="game-header">
+        <div class="game-title">🎲 Ludo Online</div>
+        <div class="game-pote" id="game-pote">
+          <span class="pote-icon">💰</span>
+          <span id="valor-pote-jogo">0 Kz</span>
+        </div>
+        <div class="game-turno" id="game-turno">
+          <span>Vez de:</span>
+          <span id="nome-turno" class="turno-nome">--</span>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <!-- Tabuleiro -->
+        <div class="tabuleiro-container">
+          <div class="tabuleiro" id="tabuleiro">
+            <!-- Casas do tabuleiro geradas via JS -->
+          </div>
+
+          <!-- Painel lateral do jogador atual -->
+          <aside class="painel-jogador" id="painel-jogador">
+            <div class="dado-area">
+              <button id="btn-rolar-dado" class="btn btn-primary btn-rolar">Rolar Dado</button>
+              <div class="dado-visual" id="dado-visual">⚀</div>
+              <p id="texto-vez" class="texto-vez">Aguardando sua vez...</p>
+            </div>
+
+            <div class="pecas-jogador" id="pecas-jogador">
+              <!-- Peças renderizadas via JS -->
+            </div>
+
+            <div class="chat-jogo" id="chat-jogo">
+              <div class="chat-header">💬 Chat</div>
+              <div class="chat-mensagens" id="chat-mensagens"></div>
+              <form id="form-chat" class="chat-form">
+                <input type="text" id="input-chat" placeholder="Digite uma mensagem..." maxlength="80" />
+                <button type="submit" class="btn btn-ghost btn-chat">Enviar</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Rodapé com resultado / vencedor -->
+        <footer class="game-footer">
+          <div id="msg-resultado" class="msg-resultado"></div>
+          <button id="btn-nova-partida" class="btn btn-primary btn-nova" style="display:none;">
+            Nova Partida
+          </button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/network.js"></script>
+  <script src="js/betting.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

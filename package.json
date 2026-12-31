@@ -1,0 +1,24 @@
+{
+  "name": "ludo-online-kwanza",
+  "version": "1.0.0",
+  "description": "Jogo completo de Ludo online com apostas em Kwanza (Kz). Jogável em dispositivos móveis e desktop.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ludo",
+    "jogo",
+    "online",
+    "kwanza",
+    "apostas",
+    "multiplayer"
+  ],
+  "author": "Ludo Online Kwanza",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "nota": "Sem dependências instaladas ainda. A instalação de pacotes (ex: ws para WebSocket real) fica para depois, conforme solicitado."
+}
